@@ -1,0 +1,943 @@
+/* =========================================
+   SHOP PAGE
+========================================= */
+
+.shop-page {
+  min-height: 100vh;
+  background: #f8f8f8;
+  color: #111;
+}
+
+
+/* =========================================
+   SHOP HEADER
+========================================= */
+
+.shopnav {
+  width: 100%;
+  min-height: 180px;
+  padding: 40px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #111;
+  color: white;
+}
+
+
+/* CHANGE:
+   Added a small gold label above SHOP
+   to give the page a premium brand feel.
+*/
+
+.shopnavleft span {
+  color: #c89b3c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+
+.shopnavleft h3 {
+  margin: 8px 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 42px;
+  letter-spacing: 1px;
+}
+
+
+.shopnavleft p {
+  color: #aaa;
+  font-size: 15px;
+}
+
+
+.shopnavright {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #aaa;
+  font-size: 14px;
+}
+
+
+.shopnavright span {
+  color: #c89b3c;
+}
+
+
+.shopnavright b {
+  color: #555;
+}
+
+
+/* =========================================
+   FILTER NAVIGATION
+========================================= */
+
+.filternav {
+  width: 90%;
+  max-width: 1280px;
+
+  margin: 35px auto 0;
+
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+
+  flex-wrap: wrap;
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.inputsearch {
+  position: relative;
+
+  width: 280px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+
+  background: white;
+
+  border: 1px solid #ddd;
+  border-radius: 14px;
+
+  transition: 0.3s;
+}
+
+
+.inputsearch:focus-within {
+  border-color: #c89b3c;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+.searchicon {
+  margin-left: 16px;
+
+  font-size: 20px;
+  color: #888;
+
+  flex-shrink: 0;
+}
+
+
+.filternav input {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  padding: 0 14px;
+
+  background: transparent;
+
+  font-size: 14px;
+}
+
+
+.clearsearch {
+  margin-right: 15px;
+
+  font-size: 18px;
+
+  color: #888;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+
+.clearsearch:hover {
+  color: #c89b3c;
+}
+
+
+/* =========================================
+   FILTER DROPDOWNS
+========================================= */
+
+.filter-group {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+.filter-group label {
+  font-size: 11px;
+
+  color: #777;
+
+  font-weight: 600;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+
+.filter-group select {
+  width: 170px;
+  height: 52px;
+
+  padding: 0 38px 0 15px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 14px;
+
+  background: white;
+
+  color: #222;
+
+  outline: none;
+
+  appearance: none;
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  font-size: 14px;
+}
+
+
+.filter-group select:focus {
+  border-color: #c89b3c;
+}
+
+
+/* Chevron placed on top of select */
+
+.filter-group svg {
+  position: absolute;
+
+  right: 14px;
+  bottom: 17px;
+
+  pointer-events: none;
+
+  color: #777;
+}
+
+
+/* =========================================
+   CLEAR FILTER
+========================================= */
+
+.clearfilters {
+  height: 52px;
+
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #111;
+
+  color: white;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+
+.clearfilters:hover {
+  background: #c89b3c;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   RESULT COUNT
+========================================= */
+
+.shop-result-info {
+  width: 90%;
+  max-width: 1280px;
+
+  margin: 30px auto 5px;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+
+.shop-result-info p {
+  color: #777;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.shopdisplay {
+  width: 90%;
+  max-width: 1280px;
+
+  margin: 25px auto 0;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 24px;
+}
+
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.displaycard {
+  position: relative;
+
+  background: white;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  border: 1px solid #eee;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+
+  transition: 0.35s;
+}
+
+
+.displaycard:hover {
+  transform: translateY(-8px);
+
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+
+  border-color: #e5d2a7;
+}
+
+.cart-message {
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: #1f8f4d;
+    color: white;
+    border-radius: 6px;
+    font-size: 14px;
+    text-align: center;
+    animation: cartPopup 0.3s ease;
+}
+
+@keyframes cartPopup {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   HEART
+========================================= */
+
+.cardicon {
+  position: absolute;
+
+  top: 15px;
+  right: 15px;
+
+  width: 40px;
+  height: 40px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  color: #777;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  z-index: 5;
+
+  transition: 0.3s;
+}
+
+
+.cardicon:hover {
+  background: #111;
+
+  color: #c89b3c;
+
+  transform: scale(1.08);
+}
+
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.cardimg {
+  width: 100%;
+  height: 260px;
+
+  background: #f6f6f6;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+
+.cardimg img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  padding: 18px;
+
+  transition: 0.4s;
+}
+
+
+.displaycard:hover .cardimg img {
+  transform: scale(1.06);
+}
+
+
+/* =========================================
+   PRODUCT DETAILS
+========================================= */
+
+.carddetail {
+  padding: 20px;
+}
+
+
+.product-category {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  background: #f8f2e4;
+
+  color: #a77e28;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+}
+
+
+.carddetail h3 {
+  margin-top: 10px;
+
+  min-height: 48px;
+
+  font-family: "Poppins", sans-serif;
+
+  font-size: 18px;
+
+  line-height: 1.4;
+}
+
+
+.carddetail h4 {
+  margin-top: 8px;
+
+  font-size: 21px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   COLOURS
+========================================= */
+
+.product-colors {
+  margin-top: 15px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.product-colors > span,
+.product-sizes > span {
+  font-size: 12px;
+
+  color: #777;
+
+  font-weight: 600;
+}
+
+
+.color-options {
+  display: flex;
+
+  gap: 7px;
+}
+
+
+.color-options button {
+  width: 19px;
+  height: 19px;
+
+  border-radius: 50%;
+
+  border: 2px solid white;
+
+  box-shadow: 0 0 0 1px #ccc;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+
+/*
+  TEMPORARY:
+  These colours are visual only for now.
+
+  Later each button will use the actual
+  image belonging to that colour.
+*/
+
+.color-options button:nth-child(1) {
+  background: #111;
+}
+
+
+.color-options button:nth-child(2) {
+  background: #7b4b2a;
+}
+
+
+.color-options button:nth-child(3) {
+  background: #eee;
+}
+
+
+.color-options button:hover {
+  transform: scale(1.2);
+
+  box-shadow: 0 0 0 2px #c89b3c;
+}
+
+
+/* =========================================
+   SIZES
+========================================= */
+
+.product-sizes {
+  margin-top: 14px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.size-options {
+  display: flex;
+
+  gap: 6px;
+}
+
+
+.size-options button {
+  width: 32px;
+  height: 30px;
+
+  border: 1px solid #ddd;
+
+  background: white;
+
+  border-radius: 7px;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+
+.size-options button:hover {
+  border-color: #c89b3c;
+
+  color: #c89b3c;
+}
+
+
+.size-options .size-selected {
+  background: #111;
+
+  border-color: #111;
+
+  color: white;
+}
+
+
+/* =========================================
+   ADD TO CART
+========================================= */
+
+.cardcart {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+
+.cardcart button {
+  flex: 1;
+
+  height: 45px;
+
+  border: none;
+
+  border-radius: 11px;
+
+  background: #111;
+
+  color: white;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+
+.cardcart button:hover {
+  background: #c89b3c;
+}
+
+
+.cardcart svg {
+  width: 42px;
+  height: 42px;
+
+  padding: 12px;
+
+  border-radius: 11px;
+
+  background: #f5f5f5;
+
+  color: #111;
+
+  transition: 0.3s;
+}
+
+
+.cardcart svg:hover {
+  background: #c89b3c;
+
+  color: white;
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.shopslides {
+  width: 90%;
+
+  margin: 50px auto 80px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.shopslides button {
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 10px;
+
+  background: white;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+
+.shopslides button:hover {
+  border-color: #c89b3c;
+
+  color: #c89b3c;
+}
+
+
+.shopslides .page-active {
+  background: #111;
+
+  border-color: #111;
+
+  color: white;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .shopdisplay {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 850px) {
+
+  .shopnav {
+    padding: 35px 5%;
+  }
+
+
+  .shopnavleft h3 {
+    font-size: 34px;
+  }
+
+
+  .filternav {
+    width: 90%;
+  }
+
+
+  .inputsearch {
+    width: 100%;
+  }
+
+
+  .filter-group {
+    flex: 1;
+  }
+
+
+  .filter-group select {
+    width: 100%;
+  }
+
+
+  .shopdisplay {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .shopnav {
+    min-height: 150px;
+
+    padding: 30px 20px;
+  }
+
+
+  .shopnavleft h3 {
+    font-size: 30px;
+  }
+
+
+  .shopnavleft p {
+    font-size: 13px;
+  }
+
+
+  .shopnavright {
+    display: none;
+  }
+
+
+  .filternav {
+    width: calc(100% - 30px);
+
+    margin-top: 20px;
+
+    gap: 12px;
+  }
+
+
+  .inputsearch {
+    width: 100%;
+  }
+
+
+  .filter-group {
+    width: calc(50% - 6px);
+    flex: none;
+  }
+
+
+  .filter-group select {
+    width: 100%;
+  }
+
+
+  .clearfilters {
+    width: 100%;
+
+    justify-content: center;
+  }
+
+
+  .shop-result-info {
+    width: calc(100% - 30px);
+  }
+
+
+  .shopdisplay {
+    width: calc(100% - 30px);
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+  }
+
+
+  .cardimg {
+    height: 170px;
+  }
+
+
+  .cardimg img {
+    padding: 10px;
+  }
+
+
+  .carddetail {
+    padding: 13px;
+  }
+
+
+  .carddetail h3 {
+    font-size: 14px;
+
+    min-height: 40px;
+  }
+
+
+  .carddetail h4 {
+    font-size: 17px;
+  }
+
+
+  .product-colors,
+  .product-sizes {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 7px;
+  }
+
+
+  .size-options button {
+    width: 27px;
+    height: 27px;
+  }
+
+
+  .cardcart {
+    margin-top: 13px;
+  }
+
+
+  .cardcart button {
+    font-size: 10px;
+
+    height: 40px;
+  }
+
+
+  .cardcart svg {
+    width: 38px;
+    height: 38px;
+  }
+
+
+  .cardicon {
+    width: 34px;
+    height: 34px;
+
+    top: 10px;
+    right: 10px;
+  }
+
+}

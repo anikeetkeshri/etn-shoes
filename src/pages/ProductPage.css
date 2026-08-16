@@ -1,0 +1,501 @@
+/* =================================
+   PRODUCT PAGE
+================================= */
+
+.product-page {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 50px auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 60px;
+
+    color: #111;
+}
+
+
+/* =================================
+   LEFT SIDE - IMAGES
+================================= */
+
+.product-images {
+    width: 100%;
+}
+
+
+/* =================================
+   MAIN IMAGE
+================================= */
+
+.main-image {
+    width: 100%;
+    height: 520px;
+
+    background-color: #f5f5f5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.main-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* =================================
+   WISHLIST BUTTON
+================================= */
+
+.product-wishlist {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background: black;
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    font-size: 20px;
+
+    transition: 0.2s;
+}
+
+
+.product-wishlist:hover {
+    transform: scale(1.08);
+}
+
+
+.product-heart {
+    color: white;
+}
+
+
+.product-heart.red {
+    color: red;
+}
+
+
+/* =================================
+   MINI IMAGES
+================================= */
+
+.mini-images {
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 15px;
+
+    overflow-x: auto;
+}
+
+
+.mini-image {
+    width: 90px;
+    height: 90px;
+
+    object-fit: contain;
+
+    background-color: #f5f5f5;
+
+    border: 2px solid transparent;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.mini-image:hover {
+    border-color: #777;
+}
+
+
+.mini-image.active {
+    border-color: black;
+}
+
+
+/* =================================
+   WISHLIST MESSAGE
+================================= */
+
+.product-wish-message {
+    margin-top: 12px;
+
+    background: black;
+
+    color: white;
+
+    padding: 10px 15px;
+
+    width: fit-content;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+
+    animation: messagePop 0.3s ease;
+}
+
+
+/* =================================
+   RIGHT SIDE
+================================= */
+
+.product-info {
+    padding-top: 20px;
+
+    color: #111;
+}
+
+
+/* =================================
+   CATEGORY
+================================= */
+
+.product-category {
+    font-size: 14px;
+
+    color: #777;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =================================
+   PRODUCT NAME
+================================= */
+
+.product-name {
+    color: #111 !important;
+
+    font-size: 40px;
+
+    font-weight: 700;
+
+    margin: 12px 0 15px;
+
+    line-height: 1.2;
+}
+
+
+/* =================================
+   PRICE
+================================= */
+
+.product-price {
+    color: #111 !important;
+
+    font-size: 30px;
+
+    font-weight: 600;
+
+    margin-bottom: 35px;
+}
+
+
+/* =================================
+   COLORS
+================================= */
+
+.color-section {
+    margin-bottom: 35px;
+}
+
+
+.color-section h3 {
+
+    color: #111;
+
+    margin-bottom: 18px;
+    
+}
+
+
+.color-section h3 span {
+
+    color: #666;
+
+    margin-left: 10px;
+
+    font-weight: 400;
+
+}
+
+
+.color-buttons {
+
+    display: flex;
+
+    gap: 15px;
+
+}
+
+
+.color-button {
+
+    width: 32px;
+
+    height: 32px;
+
+    border-radius: 50%;
+
+    border: 2px solid #aaa;
+
+    background-color: #222;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+/* Temporary color appearances */
+
+.color-button:nth-child(1) {
+    background-color: black;
+}
+
+
+.color-button:nth-child(2) {
+    background-color: #8b5a2b;
+}
+
+
+.color-button:nth-child(3) {
+    background-color: #777;
+}
+
+
+.color-button:hover {
+    transform: scale(1.08);
+}
+
+
+/* SELECTED COLOR */
+
+.color-button.selected {
+    outline: 3px solid black;
+
+    outline-offset: 3px;
+}
+
+
+/* =================================
+   SIZES
+================================= */
+
+.size-section {
+    margin-bottom: 35px;
+}
+
+
+.size-section h3 {
+    color: #111;
+
+    margin-bottom: 15px;
+}
+
+
+.size-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+
+.size-button {
+    width: 50px;
+    height: 45px;
+
+    background-color: white;
+
+    color: black;
+
+    border: 1px solid #aaa;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.size-button:hover {
+    background-color: #ddd;
+}
+
+
+/* SELECTED SIZE */
+
+.size-button.selected {
+    background-color: black;
+
+    color: white;
+
+    border: 2px solid black;
+}
+
+
+/* =================================
+   ADD TO CART
+================================= */
+
+.product-cart-area {
+    width: 100%;
+}
+
+
+.add-cart-button {
+    width: 100%;
+
+    padding: 16px;
+
+    border: none;
+
+    background-color: black;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    transition: 0.2s;
+}
+
+
+.add-cart-button:hover {
+    background-color: #333;
+
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   CART MESSAGE
+================================= */
+
+.product-cart-message {
+    margin-top: 12px;
+
+    background: black;
+
+    color: white;
+
+    padding: 12px 18px;
+
+    width: fit-content;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+
+    animation: messagePop 0.3s ease;
+}
+
+
+/* =================================
+   MESSAGE ANIMATION
+================================= */
+
+@keyframes messagePop {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =================================
+   PRODUCT NOT FOUND
+================================= */
+
+.product-not-found {
+    min-height: 500px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #111;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+
+@media (max-width: 800px) {
+
+    .product-page {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+
+    .main-image {
+        height: 400px;
+    }
+
+
+    .product-name {
+        font-size: 30px;
+    }
+
+}

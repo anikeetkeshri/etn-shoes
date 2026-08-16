@@ -1,0 +1,493 @@
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
+.about-page {
+    background: #F8F8F8;
+    color: #111;
+    overflow: hidden;
+}
+
+.about-page section {
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.about-hero {
+    max-width: 1280px;
+    min-height: 520px;
+    margin: auto;
+    padding: 80px 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    background: #F8F8F8;
+}
+
+.about-hero-content {
+    max-width: 850px;
+}
+
+.about-hero-content span {
+    color: #C89B3C;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.about-hero-content h1 {
+    font-family: "Poppins", sans-serif;
+    font-size: 64px;
+    line-height: 1.1;
+    margin: 20px 0 25px;
+}
+
+.about-hero-content h1 strong {
+    color: #C89B3C;
+}
+
+.about-hero-content p {
+    max-width: 700px;
+    margin: auto;
+
+    color: #666;
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   OUR STORY
+========================================= */
+
+.about-story {
+    max-width: 1280px;
+    margin: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-story-image {
+    height: 500px;
+    border-radius: 25px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .12);
+}
+
+.about-story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: .5s;
+}
+
+.about-story-image:hover img {
+    transform: scale(1.05);
+}
+
+.about-story-content span {
+    color: #C89B3C;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.about-story-content h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 44px;
+    line-height: 1.2;
+    margin: 15px 0 25px;
+}
+
+.about-story-content p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   SECTION TITLES
+========================================= */
+
+.about-section-title {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.about-section-title span {
+    color: #C89B3C;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.about-section-title h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 44px;
+    line-height: 1.2;
+    margin: 15px 0 20px;
+}
+
+.about-section-title p {
+    color: #666;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   WHAT WE OFFER
+========================================= */
+
+.about-offer {
+    max-width: 1280px;
+    margin: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.about-offer-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-offer-image {
+    height: 500px;
+    border-radius: 25px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .10);
+}
+
+.about-offer-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: .5s;
+}
+
+.about-offer-image:hover img {
+    transform: scale(1.05);
+}
+
+.about-offer-items {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.offer-item {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+
+    border-left: 4px solid #C89B3C;
+
+    transition: .35s;
+}
+
+.offer-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .10);
+}
+
+.offer-item h3 {
+    font-family: "Poppins", sans-serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.offer-item p {
+    color: #666;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   WHY ETN / VALUES
+========================================= */
+
+.about-values {
+    max-width: 1280px;
+    margin: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.value-card {
+    background: white;
+    padding: 35px 28px;
+
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .07);
+
+    transition: .35s;
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .12);
+}
+
+.value-number {
+    color: #C89B3C;
+    font-family: "Poppins", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.value-card h3 {
+    font-family: "Poppins", sans-serif;
+    font-size: 23px;
+    margin-bottom: 14px;
+}
+
+.value-card p {
+    color: #666;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   FAMILY SECTION
+========================================= */
+
+.about-family {
+    max-width: 1280px;
+    margin: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-family-content span {
+    color: #C89B3C;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.about-family-content h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 44px;
+    line-height: 1.2;
+    margin: 15px 0 25px;
+}
+
+.about-family-content p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.about-family-image {
+    height: 450px;
+    border-radius: 25px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .12);
+}
+
+.about-family-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: .5s;
+}
+
+.about-family-image:hover img {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   CTA
+========================================= */
+
+.about-cta {
+    margin-top: 40px;
+
+    background: #111;
+    color: white;
+
+    text-align: center;
+
+    padding: 100px 30px !important;
+}
+
+.about-cta span {
+    color: #C89B3C;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.about-cta h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 52px;
+    line-height: 1.15;
+    margin: 18px 0 20px;
+}
+
+.about-cta p {
+    color: #BDBDBD;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.about-cta button {
+    width: 220px;
+    height: 55px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #C89B3C;
+    color: white;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: .35s;
+}
+
+.about-cta button:hover {
+    background: white;
+    color: #111;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, .25);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .about-story,
+    .about-offer-grid,
+    .about-family {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-story-content,
+    .about-family-content {
+        text-align: center;
+    }
+
+    .about-values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-offer-image {
+        height: 400px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .about-page section {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .about-hero {
+        padding: 60px 20px;
+        min-height: 450px;
+    }
+
+    .about-hero-content h1 {
+        font-size: 42px;
+    }
+
+    .about-hero-content p {
+        font-size: 16px;
+    }
+
+    .about-story,
+    .about-offer,
+    .about-values,
+    .about-family {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .about-story-image,
+    .about-family-image {
+        height: 330px;
+    }
+
+    .about-offer-image {
+        height: 330px;
+    }
+
+    .about-story-content h2,
+    .about-family-content h2,
+    .about-section-title h2 {
+        font-size: 34px;
+    }
+
+    .about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-item {
+        padding: 25px;
+    }
+
+    .about-cta {
+        padding: 75px 20px !important;
+    }
+
+    .about-cta h2 {
+        font-size: 38px;
+    }
+
+}
