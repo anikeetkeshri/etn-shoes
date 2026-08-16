@@ -79,6 +79,7 @@ const FeaturedProducts = () => {
                             footwearCategories={
                                 footwearCategories
                             }
+                            navigate={navigate}
                         />
 
                     ))}
@@ -114,7 +115,8 @@ const FeaturedCard = ({
     setWishlist,
     wishlist,
     addToWishlist,
-    footwearCategories
+    footwearCategories,
+    navigate
 }) => {
 
 
@@ -155,15 +157,83 @@ const FeaturedCard = ({
         product.colors || [];
 
 
+    const sizes =
+        product.sizes || [];
+
+
+    const handleAddToCart = () => {
+
+        // SIZE REQUIRED
+        if (isFootwear && sizes.length > 0 && !selectedSize) {
+
+            setCartMessage(
+                "Please select a size first"
+            );
+
+            setTimeout(() => {
+                setCartMessage("");
+            }, 2000);
+
+            return;
+        }
+
+
+        // COLOR REQUIRED
+        if (isFootwear && colors.length > 0 && !selectedColor) {
+
+            setCartMessage(
+                "Please select a color first"
+            );
+
+            setTimeout(() => {
+                setCartMessage("");
+            }, 2000);
+
+            return;
+        }
+
+
+        const cartItem = {
+
+            ...product,
+
+            selectedSize:
+                selectedSize,
+
+            selectedColor:
+                selectedColor,
+
+            selectedImage:
+                selectedImage
+
+        };
+
+
+        addToCart(
+            cartItem
+        );
+
+
+        setCartMessage(
+            "Added to Cart ✓"
+        );
+
+
+        setTimeout(() => {
+
+            setCartMessage("");
+
+        }, 2000);
+
+    };
+
 
     return (
 
         <div className="product-card">
 
 
-            {/* =========================
-                WISHLIST BUTTON
-            ========================= */}
+            {/* WISHLIST BUTTON */}
 
             <button
                 className="cardicon"
@@ -231,9 +301,7 @@ const FeaturedCard = ({
 
 
 
-            {/* =========================
-                PRODUCT IMAGE
-            ========================= */}
+            {/* PRODUCT IMAGE */}
 
             <div
                 className="product-image"
@@ -242,6 +310,9 @@ const FeaturedCard = ({
                         `/ProductPage/${product.id}`
                     )
                 }
+                style={{
+                    cursor: "pointer"
+                }}
             >
 
                 <img
@@ -253,9 +324,7 @@ const FeaturedCard = ({
 
 
 
-            {/* =========================
-                PRODUCT INFORMATION
-            ========================= */}
+            {/* PRODUCT INFORMATION */}
 
             <div className="product-info">
 
@@ -267,7 +336,16 @@ const FeaturedCard = ({
                 </span>
 
 
-                <h3>
+                <h3
+                    onClick={() =>
+                        navigate(
+                            `/ProductPage/${product.id}`
+                        )
+                    }
+                    style={{
+                        cursor: "pointer"
+                    }}
+                >
 
                     {product.name}
 
@@ -282,9 +360,7 @@ const FeaturedCard = ({
 
 
 
-                {/* =========================
-                    COLORS
-                ========================= */}
+                {/* COLORS */}
 
                 {isFootwear &&
                     colors.length > 0 && (
@@ -310,22 +386,17 @@ const FeaturedCard = ({
                                                 color.name
                                             }
 
-
                                             onMouseEnter={() =>
                                                 setSelectedImage(
-                                                    color
-                                                        .images[0]
+                                                    color.images[0]
                                                 )
                                             }
-
 
                                             onClick={() => {
 
                                                 setSelectedImage(
-                                                    color
-                                                        .images[0]
+                                                    color.images[0]
                                                 );
-
 
                                                 setSelectedColor(
                                                     color.name
@@ -346,12 +417,10 @@ const FeaturedCard = ({
 
 
 
-                {/* =========================
-                    SIZES
-                ========================= */}
+                {/* SIZES */}
 
                 {isFootwear &&
-                    product.sizes && (
+                    sizes.length > 0 && (
 
                         <div className="product-sizes">
 
@@ -362,7 +431,7 @@ const FeaturedCard = ({
 
                             <div className="size-options">
 
-                                {product.sizes.map(
+                                {sizes.map(
                                     (size) => (
 
                                         <button
@@ -397,48 +466,12 @@ const FeaturedCard = ({
 
 
 
-                {/* =========================
-                    ADD TO CART
-                ========================= */}
+                {/* ADD TO CART */}
 
                 <div className="cardcart">
 
                     <button
-                        onClick={() => {
-
-                            const cartItem = {
-
-                                ...product,
-
-                                selectedSize:
-                                    selectedSize,
-
-                                selectedColor:
-                                    selectedColor,
-
-                                selectedImage:
-                                    selectedImage
-
-                            };
-
-
-                            addToCart(
-                                cartItem
-                            );
-
-
-                            setCartMessage(
-                                "Added to Cart ✓"
-                            );
-
-
-                            setTimeout(() => {
-
-                                setCartMessage("");
-
-                            }, 2000);
-
-                        }}
+                        onClick={handleAddToCart}
                     >
 
                         ADD TO CART

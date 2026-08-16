@@ -45,17 +45,19 @@ const ProductPage = () => {
     const sizes = product?.sizes || [];
 
 
+    // No color selected by default
     const [selectedColor, setSelectedColor] =
-        useState(0);
+        useState(null);
 
 
+    // No size selected by default
     const [selectedSize, setSelectedSize] =
         useState("");
 
 
     const [selectedImage, setSelectedImage] =
         useState(
-            colors[0]?.images?.[0] || product?.image
+            product?.image
         );
 
 
@@ -141,6 +143,36 @@ const ProductPage = () => {
 
     const handleAddToCart = () => {
 
+        // Check size selection
+        if (sizes.length > 0 && !selectedSize) {
+
+            setCartMessage(
+                "Please select a size first"
+            );
+
+            setTimeout(() => {
+                setCartMessage("");
+            }, 2000);
+
+            return;
+        }
+
+
+        // Check color selection
+        if (colors.length > 0 && selectedColor === null) {
+
+            setCartMessage(
+                "Please select a color first"
+            );
+
+            setTimeout(() => {
+                setCartMessage("");
+            }, 2000);
+
+            return;
+        }
+
+
         const cartItem = {
 
             ...product,
@@ -148,7 +180,7 @@ const ProductPage = () => {
             selectedSize: selectedSize,
 
             selectedColor:
-                colors.length > 0
+                colors.length > 0 && selectedColor !== null
                     ? colors[selectedColor].name
                     : "",
 
@@ -221,32 +253,33 @@ const ProductPage = () => {
 
                 <div className="mini-images">
 
-                    {colors[selectedColor]?.images?.map(
-                        (image, index) => (
+                    {selectedColor !== null &&
+                        colors[selectedColor]?.images?.map(
+                            (image, index) => (
 
-                            <img
-                                key={index}
+                                <img
+                                    key={index}
 
-                                src={image}
+                                    src={image}
 
-                                alt={
-                                    `${product.name} ${index + 1}`
-                                }
+                                    alt={
+                                        `${product.name} ${index + 1}`
+                                    }
 
-                                className={
-                                    selectedImage === image
-                                        ? "mini-image active"
-                                        : "mini-image"
-                                }
+                                    className={
+                                        selectedImage === image
+                                            ? "mini-image active"
+                                            : "mini-image"
+                                    }
 
-                                onClick={() =>
-                                    setSelectedImage(image)
-                                }
+                                    onClick={() =>
+                                        setSelectedImage(image)
+                                    }
 
-                            />
+                                />
 
-                        )
-                    )}
+                            )
+                        )}
 
                 </div>
 
@@ -317,7 +350,9 @@ const ProductPage = () => {
 
                             <span>
 
-                                {colors[selectedColor].name}
+                                {selectedColor !== null
+                                    ? colors[selectedColor].name
+                                    : " Select a color"}
 
                             </span>
 

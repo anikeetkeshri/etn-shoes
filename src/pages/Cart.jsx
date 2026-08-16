@@ -5,29 +5,39 @@ import { FaArrowLeft, FaTrash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
 const Cart = () => {
+
     const navigate = useNavigate();
 
-    const { cart, setCart, total } = useContext(CartContext);
+    const { cart, setCart, total } =
+        useContext(CartContext);
 
-    const [showEmptyMessage, setShowEmptyMessage] = useState(false);
+    const [showEmptyMessage, setShowEmptyMessage] =
+        useState(false);
+
 
     /* =========================
        WHATSAPP CHECKOUT
     ========================= */
 
     const sendToWhatsApp = () => {
-        // If cart is empty, don't open WhatsApp
+
         if (cart.length === 0) {
+
             setShowEmptyMessage(true);
+
             return;
         }
 
+
         const phoneNumber = "916294931884";
+
 
         let whatsappMessage =
             "Hello ETN Shoes!%0A%0A";
 
+
         cart.forEach((item) => {
+
             whatsappMessage +=
                 `Product: ${item.name}%0A` +
                 `Size: ${item.selectedSize || "N/A"}%0A` +
@@ -35,62 +45,119 @@ const Cart = () => {
                 `Quantity: ${item.quantity}%0A` +
                 `Price: ₹${item.price}%0A` +
                 `Item Total: ₹${item.price * item.quantity}%0A%0A`;
+
         });
 
-        whatsappMessage += `Grand Total: ₹${total}`;
+
+        whatsappMessage +=
+            `Grand Total: ₹${total}`;
+
 
         window.open(
             `https://wa.me/${phoneNumber}?text=${whatsappMessage}`,
             "_blank"
         );
+
     };
+
 
     /* =========================
        INCREASE QUANTITY
     ========================= */
 
-    const QuantityIncrease = (id) => {
+    const QuantityIncrease = (
+        id,
+        selectedSize,
+        selectedColor
+    ) => {
+
         setCart(
+
             cart.map((item) =>
-                item.id === id
+
+                item.id === id &&
+                item.selectedSize === selectedSize &&
+                item.selectedColor === selectedColor
+
                     ? {
-                          ...item,
-                          quantity: item.quantity + 1,
-                      }
+                        ...item,
+                        quantity:
+                            item.quantity + 1,
+                    }
+
                     : item
+
             )
+
         );
+
     };
+
 
     /* =========================
        DECREASE QUANTITY
     ========================= */
 
-    const QuantityDecrease = (id) => {
+    const QuantityDecrease = (
+        id,
+        selectedSize,
+        selectedColor
+    ) => {
+
         setCart(
+
             cart.map((item) =>
-                item.id === id && item.quantity > 1
+
+                item.id === id &&
+                item.selectedSize === selectedSize &&
+                item.selectedColor === selectedColor &&
+                item.quantity > 1
+
                     ? {
-                          ...item,
-                          quantity: item.quantity - 1,
-                      }
+                        ...item,
+                        quantity:
+                            item.quantity - 1,
+                    }
+
                     : item
+
             )
+
         );
+
     };
+
 
     /* =========================
        REMOVE PRODUCT
     ========================= */
 
-    const removeProduct = (id) => {
+    const removeProduct = (
+        id,
+        selectedSize,
+        selectedColor
+    ) => {
+
         setCart(
-            cart.filter((item) => item.id !== id)
+
+            cart.filter(
+                (item) =>
+                    !(
+                        item.id === id &&
+                        item.selectedSize === selectedSize &&
+                        item.selectedColor === selectedColor
+                    )
+            )
+
         );
+
     };
 
+
     return (
+
         <div className="cartpage">
+
 
             {/* =========================
                 CART HEADER
@@ -99,14 +166,19 @@ const Cart = () => {
             <div className="cartnav">
 
                 <div>
+
                     <h1>YOUR CART</h1>
 
                     <p>
+
                         Home / <span>Cart</span>
+
                     </p>
+
                 </div>
 
             </div>
+
 
 
             {/* =========================
@@ -115,19 +187,24 @@ const Cart = () => {
 
             <div className="cartmain">
 
+
                 {/* =========================
                     LEFT SIDE
                 ========================= */}
 
                 <div className="cartleft">
 
+
                     {/* CART TABLE HEADER */}
 
                     <div className="cartleftnav">
 
                         <div className="cartleftnavleft">
+
                             <p>PRODUCT</p>
+
                         </div>
+
 
                         <div className="cartleftnavright">
 
@@ -144,6 +221,7 @@ const Cart = () => {
                     </div>
 
 
+
                     {/* =========================
                         PRODUCTS
                     ========================= */}
@@ -156,12 +234,14 @@ const Cart = () => {
 
                                 <div
                                     className="cartproduct"
-                                    key={item.id}
+                                    key={`${item.id}-${item.selectedSize || "no-size"}-${item.selectedColor || "no-color"}`}
                                 >
+
 
                                     {/* PRODUCT */}
 
                                     <div className="cartproductleft">
+
 
                                         <img
                                             src={
@@ -169,31 +249,64 @@ const Cart = () => {
                                                 item.image
                                             }
                                             alt={item.name}
+                                            onClick={() =>
+                                                navigate(
+                                                    `/ProductPage/${item.id}`
+                                                )
+                                            }
+                                            style={{
+                                                cursor: "pointer"
+                                            }}
                                         />
+
 
                                         <div className="cartproductdetail">
 
-                                            <h3>
+                                            <h3
+                                                onClick={() =>
+                                                    navigate(
+                                                        `/ProductPage/${item.id}`
+                                                    )
+                                                }
+                                                style={{
+                                                    cursor: "pointer"
+                                                }}
+                                            >
+
                                                 {item.name}
+
                                             </h3>
 
+
                                             {item.selectedColor && (
+
                                                 <p>
+
                                                     Colour:{" "}
+
                                                     {item.selectedColor}
+
                                                 </p>
+
                                             )}
 
+
                                             {item.selectedSize && (
+
                                                 <p>
+
                                                     Size:{" "}
+
                                                     {item.selectedSize}
+
                                                 </p>
+
                                             )}
 
                                         </div>
 
                                     </div>
+
 
 
                                     {/* PRICE */}
@@ -205,35 +318,53 @@ const Cart = () => {
                                     </div>
 
 
+
                                     {/* QUANTITY */}
 
                                     <div className="quantity">
 
                                         <button
+
                                             onClick={() =>
                                                 QuantityDecrease(
-                                                    item.id
+                                                    item.id,
+                                                    item.selectedSize,
+                                                    item.selectedColor
                                                 )
                                             }
+
                                         >
+
                                             −
+
                                         </button>
 
+
                                         <span>
+
                                             {item.quantity}
+
                                         </span>
 
+
                                         <button
+
                                             onClick={() =>
                                                 QuantityIncrease(
-                                                    item.id
+                                                    item.id,
+                                                    item.selectedSize,
+                                                    item.selectedColor
                                                 )
                                             }
+
                                         >
+
                                             +
+
                                         </button>
 
                                     </div>
+
 
 
                                     {/* ITEM TOTAL */}
@@ -247,16 +378,21 @@ const Cart = () => {
                                     </div>
 
 
+
                                     {/* REMOVE */}
 
                                     <div className="cartremove">
 
                                         <FaTrash
+
                                             onClick={() =>
                                                 removeProduct(
-                                                    item.id
+                                                    item.id,
+                                                    item.selectedSize,
+                                                    item.selectedColor
                                                 )
                                             }
+
                                         />
 
                                     </div>
@@ -267,6 +403,7 @@ const Cart = () => {
 
                         ) : (
 
+
                             /* =========================
                                EMPTY CART
                             ========================= */
@@ -274,20 +411,28 @@ const Cart = () => {
                             <div className="emptycart">
 
                                 <h2>
+
                                     YOUR CART IS EMPTY
+
                                 </h2>
 
+
                                 <p>
+
                                     Add some products to your
                                     cart to continue shopping.
+
                                 </p>
+
 
                                 <button
                                     onClick={() =>
                                         navigate("/shop")
                                     }
                                 >
+
                                     SHOP NOW
+
                                 </button>
 
                             </div>
@@ -297,6 +442,7 @@ const Cart = () => {
                     </div>
 
 
+
                     {/* =========================
                         CONTINUE SHOPPING
                     ========================= */}
@@ -304,18 +450,23 @@ const Cart = () => {
                     <div className="cartleftfooter">
 
                         <button
+
                             onClick={() =>
                                 navigate("/shop")
                             }
+
                         >
+
                             <FaArrowLeft />
 
                             Continue Shopping
+
                         </button>
 
                     </div>
 
                 </div>
+
 
 
                 {/* =========================
@@ -327,8 +478,11 @@ const Cart = () => {
                     <div className="cartrightup">
 
                         <h2>
+
                             CART TOTALS
+
                         </h2>
+
 
 
                         {/* SUBTOTAL */}
@@ -336,14 +490,20 @@ const Cart = () => {
                         <div className="summary-row">
 
                             <span>
+
                                 Subtotal
+
                             </span>
 
+
                             <span>
+
                                 ₹{total}
+
                             </span>
 
                         </div>
+
 
 
                         {/* DELIVERY */}
@@ -351,21 +511,28 @@ const Cart = () => {
                         <div className="summary-row">
 
                             <span>
+
                                 Delivery
+
                             </span>
+
 
                             <span
                                 style={{
                                     color: "green",
                                 }}
                             >
+
                                 FREE
+
                             </span>
 
                         </div>
 
 
+
                         <div className="summary-line"></div>
+
 
 
                         {/* GRAND TOTAL */}
@@ -373,14 +540,20 @@ const Cart = () => {
                         <div className="summary-total">
 
                             <span>
+
                                 TOTAL
+
                             </span>
 
+
                             <strong>
+
                                 ₹{total}
+
                             </strong>
 
                         </div>
+
 
 
                         {/* CHECKOUT */}
@@ -389,10 +562,13 @@ const Cart = () => {
                             className="checkout-btn"
                             onClick={sendToWhatsApp}
                         >
+
                             PROCEED TO CHECKOUT
+
                         </button>
 
                     </div>
+
 
 
                     {/* =========================
@@ -402,12 +578,17 @@ const Cart = () => {
                     <div className="cartrightdown">
 
                         <h3>
+
                             Shopping Securely
+
                         </h3>
 
+
                         <p>
+
                             Your order details are
                             safe and secure with ETN.
+
                         </p>
 
                     </div>
@@ -415,6 +596,7 @@ const Cart = () => {
                 </div>
 
             </div>
+
 
 
             {/* =========================
@@ -427,35 +609,56 @@ const Cart = () => {
 
                     <div className="empty-popup">
 
+
                         <button
+
                             className="empty-popup-close"
+
                             onClick={() =>
                                 setShowEmptyMessage(false)
                             }
+
                         >
+
                             ×
+
                         </button>
 
 
+
                         <h2>
+
                             Your Cart is Empty
+
                         </h2>
 
 
+
                         <p>
+
                             Please add a product to your
                             cart before proceeding to checkout.
+
                         </p>
 
 
+
                         <button
+
                             className="empty-popup-btn"
+
                             onClick={() => {
+
                                 setShowEmptyMessage(false);
+
                                 navigate("/shop");
+
                             }}
+
                         >
+
                             CONTINUE SHOPPING
+
                         </button>
 
                     </div>
@@ -465,7 +668,10 @@ const Cart = () => {
             )}
 
         </div>
+
     );
+
 };
+
 
 export default Cart;

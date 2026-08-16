@@ -6,19 +6,30 @@ export const CartProvider = ({ children }) => {
 
     const [cart, setCart] = useState([]);
 
+
     // Load cart from localStorage
     useEffect(() => {
 
         const savedCart = localStorage.getItem("cart");
 
         if (savedCart) {
+
             try {
+
                 setCart(JSON.parse(savedCart));
+
             } catch (error) {
-                console.log("Invalid cart data. Resetting cart.");
+
+                console.log(
+                    "Invalid cart data. Resetting cart."
+                );
+
                 localStorage.removeItem("cart");
+
                 setCart([]);
+
             }
+
         }
 
     }, []);
@@ -26,7 +37,12 @@ export const CartProvider = ({ children }) => {
 
     // Save cart to localStorage
     useEffect(() => {
-        localStorage.setItem("cart", JSON.stringify(cart));
+
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        );
+
     }, [cart]);
 
 
@@ -50,7 +66,8 @@ export const CartProvider = ({ children }) => {
                     cartItem.selectedColor === item.selectedColor
                         ? {
                             ...cartItem,
-                            quantity: cartItem.quantity + 1
+                            quantity:
+                                cartItem.quantity + 1
                         }
                         : cartItem
                 );
@@ -72,12 +89,14 @@ export const CartProvider = ({ children }) => {
 
 
     const total = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
+        (sum, item) =>
+            sum + item.price * item.quantity,
         0
     );
 
 
     return (
+
         <CartContext.Provider
             value={{
                 cart,
@@ -86,10 +105,14 @@ export const CartProvider = ({ children }) => {
                 total
             }}
         >
+
             {children}
+
         </CartContext.Provider>
+
     );
 
 };
+
 
 export default CartContext;
